@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Status – Conny Tyblin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #7A0019; /* Vinröd profilfärg */
+        color: white;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    /* Rubrik */
+    .header {
+        text-align: center;
+        padding: 20px 10px;
+        font-size: 34px;
+        font-weight: 600;
+        background: rgba(0,0,0,0.15);
+    }
+
+    /* Stora statusrutan */
+    #statusBox {
+        flex-grow: 1;
+        margin: 20px;
+        border-radius: 20px;
+        font-size: 72px;
+        font-weight: 700;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        text-align: center;
+    }
+
+    /* Knappfältet längst ned */
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 20px;
+        background: rgba(0,0,0,0.15);
+    }
+
+    .buttons button {
+        width: 90px;
+        height: 90px;
+        font-size: 36px;
+        border: none;
+        border-radius: 15px;
+        background: white;
+        color: black;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .buttons button:hover {
+        background: #e6e6e6;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Kyrkogård och fastighetschef<br>Conny Tyblin
+</div>
+
+<div id="statusBox">✅ Välkommen in</div>
+
+<div class="buttons">
+    <button onclick="changeStatus(1)">1</button>
+    <button onclick="changeStatus(2)">2</button>
+    <button onclick="changeStatus(3)">3</button>
+    <button onclick="changeStatus(4)">4</button>
+</div>
+
+<script>
+let currentStatus = 1;
+
+function applyStatus() {
+    const box = document.getElementById("statusBox");
+
+    switch (currentStatus) {
+        case 1:
+            box.style.background = "#6BA539"; 
+            box.style.color = "white";
+            box.innerHTML = "✅ Välkommen in";
+            break;
+
+        case 2:
+            box.style.background = "#C8102E"; 
+            box.style.color = "white";
+            box.innerHTML = "⛔ Upptagen – stör ej";
+            break;
+
+        case 3:
+            box.style.background = "#F5C400"; 
+            box.style.color = "black";
+            box.innerHTML = "🌙 Gått för dagen";
+            break;
+
+        case 4:
+            box.style.background = "#1E64C8"; 
+            box.style.color = "white";
+            box.innerHTML = "🏖 Semester";
+            break;
+    }
+}
+
+/* Ändra manuellt */
+function changeStatus(n) {
+    currentStatus = n;
+    applyStatus();
+}
+
+/* Automatik för kvällar/helger */
+function autoMode() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const d = now.getDay(); // 0=sön, 6=lör
+
+    const isWeekend = (d === 0 || d === 6);
+    const isAfterHours =
+        (h > 15 || (h === 15 && m >= 30) || h < 7);
+
+    if (isWeekend || isAfterHours) {
+        currentStatus = 3; // Gått för dagen
+        applyStatus();
+    } else {
+        applyStatus();
+    }
+}
+
+setInterval(autoMode, 30000);
+applyStatus();
+autoMode();
+
+</script>
+
+</body>
+</html>
